@@ -24,6 +24,9 @@ const KILLS_PER_SECOND = 10;
 const KILLS_SLACK = 6;
 const MIN_POINTS_PER_KILL = 20;
 const MAX_POINTS_PER_KILL = 200;
+const MAX_ROCK_POINTS_PER_KILL = 75;
+const SECONDS_PER_UFO = 9;
+const RUN_GRACE_SECONDS = 3;
 const PAGE = 25;
 
 const ANON_ACTIONS = new Set(['syncProfile', 'startRun', 'submitRun', 'claimQuest', 'buyItem', 'equipItem', 'getBoard', 'viewProfile', 'listPosts', 'listReplies', 'listAnnouncements']);
@@ -109,8 +112,13 @@ export function maxKills(elapsed) {
   return Math.max(0, Math.floor((elapsed - FIRST_KILL_SECONDS) * KILLS_PER_SECOND) + KILLS_SLACK);
 }
 
+export function scoreCeiling(kills, elapsed) {
+  const ufos = Math.floor((elapsed + RUN_GRACE_SECONDS) / SECONDS_PER_UFO) + 1;
+  return kills * MAX_ROCK_POINTS_PER_KILL + ufos * (MAX_POINTS_PER_KILL - MAX_ROCK_POINTS_PER_KILL);
+}
+
 export function maxScore(elapsed) {
-  return maxKills(elapsed) * MAX_POINTS_PER_KILL;
+  return scoreCeiling(maxKills(elapsed), elapsed);
 }
 
 export function checkRun(run, elapsed) {
@@ -118,7 +126,7 @@ export function checkRun(run, elapsed) {
   if (elapsed > MAX_RUN_SECONDS) return 'too-long';
   if (run.kills > maxKills(elapsed)) return 'kills';
   if (run.score < run.kills * MIN_POINTS_PER_KILL) return 'score-low';
-  if (run.score > run.kills * MAX_POINTS_PER_KILL) return 'score-high';
+  if (run.score > scoreCeiling(run.kills, elapsed)) return 'score-high';
   if (run.pickups > run.kills) return 'pickups';
   return null;
 }
