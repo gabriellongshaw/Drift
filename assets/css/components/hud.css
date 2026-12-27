@@ -169,15 +169,19 @@ body.touch .pad {
 
 .pad-group {
   display: flex;
-  gap: 12px;
+  gap: clamp(10px, 3.5vw, 18px);
 }
 
 .pad-button {
-  width: 68px;
-  height: 68px;
+  width: clamp(60px, 17vw, 84px);
+  height: clamp(60px, 17vw, 84px);
   border-radius: 50%;
-  border: 2px solid var(--sky-meta);
-  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.1s ease, background 0.15s ease;
   color: var(--sky-text);
   display: grid;
   place-items: center;
@@ -197,8 +201,9 @@ body.touch .pad {
 }
 
 .pad-fire {
-  width: 76px;
-  height: 76px;
+  width: clamp(66px, 19vw, 96px);
+  height: clamp(66px, 19vw, 96px);
   border-color: var(--accent);
-  color: var(--accent);
+  background: var(--accent);
+  color: #fff;
 }
