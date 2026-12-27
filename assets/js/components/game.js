@@ -459,9 +459,6 @@ export class Game {
     if (this.shake > 0) ctx.translate((Math.random() - 0.5) * this.shake * 8, (Math.random() - 0.5) * this.shake * 8);
     this.world.draw(ctx);
     if (v.fieldX0 > 1) {
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      ctx.fillRect(-40, -40, v.fieldX0 + 40, v.viewH + 80);
-      ctx.fillRect(v.fieldX1, -40, v.viewW - v.fieldX1 + 40, v.viewH + 80);
       ctx.fillStyle = 'rgba(255,255,255,0.12)';
       ctx.fillRect(v.fieldX0 - 1, 0, 1, v.viewH);
       ctx.fillRect(v.fieldX1, 0, 1, v.viewH);
