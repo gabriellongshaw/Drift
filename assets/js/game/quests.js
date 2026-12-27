@@ -1,13 +1,13 @@
 export const SUM_STATS = ['coins', 'runs', 'kills', 'pickups'];
 export const MAX_STATS = ['score'];
 export const CAP = 10000000;
-export const COIN_RATE = 100;
+export const COIN_RATE = 80;
 
 export const coinsFor = score => Math.floor(score / COIN_RATE);
 
 export const DAILY_COUNT = 4;
 export const WEEKLY_COUNT = 3;
-export const DAILY_REWARDS = [10, 20, 35, 55];
+export const DAILY_REWARDS = [25, 45, 75, 110];
 
 export const DAILY_POOL = [
   { key: 'kills', stat: 'kills', text: n => `Destroy ${n} asteroids`, tiers: [40, 80, 140, 220] },
