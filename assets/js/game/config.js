@@ -8,7 +8,7 @@ export const GAME = {
   manifestDescription: 'An asteroid shooter. Spin, thrust and blast splitting asteroids, earn coins, shop for ships, trails, lasers and worlds, and climb the leaderboard.',
   keywords: 'Drift, asteroids game, space shooter, spaceship game, web game, browser game, Gabriel Longshaw',
   tagline: 'Spin. Thrust. Blast.',
-  siteUrl: 'https://www.gabriellongshaw.co.uk/projects/Drift/',
+  siteUrl: 'https://www.gabriellongshaw.co.uk/projects/drift/',
   preview: { width: 1200, height: 630, alt: 'Drift: a silver spaceship firing lasers at drifting asteroids with a Play button' },
   orientation: null,
 
@@ -27,7 +27,7 @@ export const GAME = {
 
   csp: { play: null },
 
-  release: { repo: 'gabriellongshaw/Drift', tagPrefix: 'v' },
+  release: { repo: 'gabriellongshaw/drift', tagPrefix: 'v' },
 
   copy: {
     players: 'players',
